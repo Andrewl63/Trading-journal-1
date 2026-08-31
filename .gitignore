@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+frontend/node_modules/
+
+# build
+dist/
+frontend/dist/
+build/
+
+# env
+.env
+.env.local
+.env.*
+!.env.example
+
+# keys & credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+serviceAccountKey.json
+
+# db artifacts
+*.sql
+*.sqlite
+*.dump
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# vite
+.vite/
+
+# editor
+.vscode/
+.idea/
+
+# system
+.DS_Store
+Thumbs.db

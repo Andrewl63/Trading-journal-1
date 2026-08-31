@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "./nocturne.css";
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 216px 1fr;
+}
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: 18px 14px;
+  background: var(--color-surface);
+  box-shadow: inset -1px 0 0 var(--color-divider);
+}
+.app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.app-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: inherit;
+  white-space: nowrap;
+}
+.app-nav-link:hover {
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+.app-nav-link[aria-current='page'] {
+  color: var(--color-accent);
+}
+.app-sidebar-sub {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 8px;
+}
+.app-sidebar-foot {
+  padding: 0 8px;
+}
+.app-main {
+  padding: 28px 32px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.split-charts {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 14px;
+}
+.split-journal {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.split-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+  max-width: 900px;
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .app-sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .app-nav {
+    flex-direction: row;
+  }
+  .app-sidebar-foot,
+  .app-sidebar-sub {
+    display: none;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split-charts,
+  .split-journal,
+  .split-settings {
+    grid-template-columns: 1fr;
+  }
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hide-sm {
+    display: none;
+  }
+  .app-main {
+    padding: 16px;
+  }
+}

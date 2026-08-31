@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  trades       Trade[]
+}
+
+model Trade {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  date      String
+  time      String
+  symbol    String
+  contract  String   @default("")
+  side      String
+  qty       Float
+  entry     Float
+  exit      Float
+  pl        Float
+  r         Float
+  setup     String   @default("Unlabelled")
+  hold      Float
+  note      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
