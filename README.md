@@ -7,7 +7,7 @@ A full-stack trading journal application built with:
 - TailwindCSS
 - Node.js
 - Express
-- MongoDB
+- PostgreSQL (Prisma ORM)
 
 ## Features
 
@@ -28,5 +28,5 @@ Frontend:
 Backend:
 - Node.js
 - Express
-- MongoDB
+- PostgreSQL (Prisma ORM)
 
