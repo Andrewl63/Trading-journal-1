@@ -9,6 +9,7 @@ export type AppDataContextValue = {
   toggleSampleTrades: () => void
   loadSampleTrades: () => void
   addTrade: (draft: TradeDraft) => void
+  editTrade: (id: string, draft: TradeDraft) => Promise<void>
   removeTrade: (id: string) => void
   addNote: (mood: Mood, text: string) => boolean
   dialogOpen: boolean

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { createTrade, deleteTrade, fetchTrades } from '../lib/api'
+import { createTrade, deleteTrade, fetchTrades, updateTrade } from '../lib/api'
 import { todayWithWeekday } from '../lib/format'
 import { total } from '../lib/metrics'
 import { SAMPLE_ENTRIES, SAMPLE_TRADES } from '../lib/sampleData'
@@ -51,6 +51,11 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       .catch((err) => console.error('Failed to save trade', err))
   }
 
+  const editTrade = (id: string, draft: TradeDraft) =>
+    updateTrade(id, draft).then((trade) => {
+      setStoredTrades((prev) => prev.map((t) => (t.id === id ? trade : t)))
+    })
+
   const removeTrade = (id: string) => {
     deleteTrade(id)
       .then(() => {
@@ -88,6 +93,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     toggleSampleTrades,
     loadSampleTrades,
     addTrade,
+    editTrade,
     removeTrade,
     addNote,
     dialogOpen,

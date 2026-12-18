@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, DotsThreeVertical, MagnifyingGlass, Trash } from '@phosphor-icons/react'
+import { ArrowDown, ArrowUp, DotsThreeVertical, MagnifyingGlass, PencilSimple, Trash } from '@phosphor-icons/react'
 import { useState, type MouseEvent } from 'react'
 import { useAppData } from '../context/AppDataContext'
 import { dateShort, money } from '../lib/format'
@@ -23,9 +23,10 @@ const COLUMNS: Array<{ key: SortKey; label: string; align?: 'right'; hideSm?: bo
 type TradeTableProps = {
   trades: Trade[]
   onOpenTrade: (trade: Trade) => void
+  onEditTrade: (trade: Trade) => void
 }
 
-export default function TradeTable({ trades, onOpenTrade }: TradeTableProps) {
+export default function TradeTable({ trades, onOpenTrade, onEditTrade }: TradeTableProps) {
   const { removeTrade } = useAppData()
   const [search, setSearch] = useState('')
   const [side, setSide] = useState<SideFilter>('all')
@@ -55,6 +56,11 @@ export default function TradeTable({ trades, onOpenTrade }: TradeTableProps) {
       setSortKey(key)
       setSortDir(-1)
     }
+  }
+
+  const handleEdit = (e: MouseEvent, trade: Trade) => {
+    e.stopPropagation()
+    onEditTrade(trade)
   }
 
   const handleDelete = (e: MouseEvent, trade: Trade) => {
@@ -185,7 +191,24 @@ export default function TradeTable({ trades, onOpenTrade }: TradeTableProps) {
               >
                 {money(t.pl)}
               </td>
-              <td style={{ textAlign: 'right' }}>
+              <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                {t.id && (
+                  <button
+                    type="button"
+                    onClick={(e) => handleEdit(e, t)}
+                    title="Edit trade"
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: 4,
+                      display: 'inline-flex',
+                      color: 'color-mix(in srgb, var(--color-text) 45%, transparent)',
+                    }}
+                  >
+                    <PencilSimple size={15} />
+                  </button>
+                )}
                 {t.id && (
                   <button
                     type="button"

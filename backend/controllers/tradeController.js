@@ -37,6 +37,26 @@ async function createTrade(req, res) {
   res.status(201).json(trade)
 }
 
+async function updateTrade(req, res) {
+  const { id } = req.params
+  const { date, time, symbol, contract, side, qty, entry, exit, pl, r, setup, hold, note } = req.body
+
+  const existing = await prisma.trade.findFirst({
+    where: { id, userId: req.userId },
+  })
+
+  if (!existing) {
+    return res.status(404).json({ error: 'Trade not found' })
+  }
+
+  const trade = await prisma.trade.update({
+    where: { id },
+    data: { date, time, symbol, contract, side, qty, entry, exit, pl, r, setup, hold, note },
+  })
+
+  res.json(trade)
+}
+
 async function deleteTrade(req, res) {
   const { id } = req.params
 
@@ -51,4 +71,4 @@ async function deleteTrade(req, res) {
   res.status(204).end()
 }
 
-module.exports = { listTrades, createTrade, deleteTrade }
+module.exports = { listTrades, createTrade, updateTrade, deleteTrade }
