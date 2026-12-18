@@ -112,6 +112,28 @@ export async function createTrade(draft: TradeDraft): Promise<Trade> {
   return fromApiTrade(created)
 }
 
+export async function updateTrade(id: string, draft: TradeDraft): Promise<Trade> {
+  const entry = parseFloat(draft.entry) || 0
+  const exit = parseFloat(draft.exit) || 0
+  const qty = parseFloat(draft.qty) || 0
+  const pl = (draft.side === 'Long' ? exit - entry : entry - exit) * qty
+
+  const payload = {
+    symbol: (draft.symbol || 'NEW').toUpperCase(),
+    side: draft.side,
+    qty,
+    entry,
+    exit,
+    pl,
+    r: pl >= 0 ? 1.0 : -1.0,
+    setup: draft.setup || 'Unlabelled',
+    note: draft.note,
+  }
+
+  const updated = await request<ApiTrade>(`/trades/${id}`, { method: 'PUT', body: JSON.stringify(payload) })
+  return fromApiTrade(updated)
+}
+
 export async function deleteTrade(id: string): Promise<void> {
   await request<void>(`/trades/${id}`, { method: 'DELETE' })
 }
