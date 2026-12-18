@@ -18,6 +18,8 @@ export default function EditTradeDialog({ trade, onClose }: EditTradeDialogProps
     side: trade.side,
     note: trade.note,
   })
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
 
   const setField =
     (key: keyof TradeDraft) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -26,8 +28,15 @@ export default function EditTradeDialog({ trade, onClose }: EditTradeDialogProps
   const setSide = (side: Side) => setDraft((d) => ({ ...d, side }))
 
   const handleSave = () => {
-    if (trade.id) editTrade(trade.id, draft)
-    onClose()
+    if (!trade.id) return
+    setError('')
+    setSaving(true)
+    editTrade(trade.id, draft)
+      .then(onClose)
+      .catch((err: Error) => {
+        setError(`Couldn't save changes: ${err.message}`)
+        setSaving(false)
+      })
   }
 
   return (
@@ -84,12 +93,13 @@ export default function EditTradeDialog({ trade, onClose }: EditTradeDialogProps
             placeholder="One honest sentence."
           />
         </div>
+        {error && <div style={{ fontSize: 13, color: 'var(--color-danger, #e5484d)' }}>{error}</div>}
         <div className="dialog-actions">
           <button className="btn btn-secondary" type="button" onClick={onClose}>
             Cancel
           </button>
-          <button className="btn btn-primary" type="button" onClick={handleSave}>
-            Save changes
+          <button className="btn btn-primary" type="button" onClick={handleSave} disabled={saving}>
+            {saving ? 'Saving…' : 'Save changes'}
           </button>
         </div>
       </div>

@@ -51,13 +51,10 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       .catch((err) => console.error('Failed to save trade', err))
   }
 
-  const editTrade = (id: string, draft: TradeDraft) => {
-    updateTrade(id, draft)
-      .then((trade) => {
-        setStoredTrades((prev) => prev.map((t) => (t.id === id ? trade : t)))
-      })
-      .catch((err) => console.error('Failed to update trade', err))
-  }
+  const editTrade = (id: string, draft: TradeDraft) =>
+    updateTrade(id, draft).then((trade) => {
+      setStoredTrades((prev) => prev.map((t) => (t.id === id ? trade : t)))
+    })
 
   const removeTrade = (id: string) => {
     deleteTrade(id)
