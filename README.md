@@ -30,3 +30,23 @@ Backend:
 - Express
 - PostgreSQL (Prisma ORM)
 
+## Setup
+
+You'll need Node.js and a PostgreSQL database.
+
+Backend:
+```bash
+cd backend
+npm install
+cp .env.example .env    # then add your DATABASE_URL and JWT_SECRET
+npx prisma migrate dev
+npm run dev
+```
+
+Frontend:
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
